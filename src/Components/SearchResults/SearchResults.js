@@ -5,10 +5,12 @@ import Button from "@mui/material/Button";
 import axios from "axios";
 import {
   FormControl,
-  RadioGroup,
+  Select,
+  MenuItem,OutlinedInput,
   FormControlLabel,
   Radio,
   FormLabel,
+  RadioGroup,
 } from "@mui/material";
 import FlightLandIcon from "@mui/icons-material/FlightLand";
 import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
@@ -2232,7 +2234,7 @@ if (Array.isArray(segments)) {
 
     axios
       .post(
-        `http://stg-api.aeroprime.in/airline-service/getAvailability?airlineCode=${airline}&controlPanel=true`,
+        `http://stg-api.aeroprime.in/airline-service/getAvailability?version=v2?airlineCode=${airline}&controlPanel=true`,
         reqBody,
         { headers }
       )
@@ -3838,6 +3840,7 @@ if (Array.isArray(segments)) {
           )}
         </div>
         <div className="search-flights-section">
+          <div className="search-flights-section-1">
           {origin && (
             <div className="origin-selection1">
               <DropDown
@@ -3851,6 +3854,7 @@ if (Array.isArray(segments)) {
                 <FlightTakeoffIcon />
               </i>
             </div>
+            
           )}
 
           <SwapHorizontalCircleSharpIcon
@@ -3872,7 +3876,8 @@ if (Array.isArray(segments)) {
               </i>
             </div>
           )}
-
+        </div>
+        <div className="search-flights-section-2">
           <div className="date-selection">
             <DatePicker
               selected={departureDate}
@@ -4007,8 +4012,10 @@ if (Array.isArray(segments)) {
                 </div>
               )}
             </div>
+            
           </div>
-          <div className="search-flights-section2">
+        </div>
+        <div className="search-flights-section-3">
             <div className="search-btn-wrapper">
               <FormControl>
                 <button
@@ -4034,7 +4041,8 @@ if (Array.isArray(segments)) {
                 </button>
               </FormControl>
             </div>
-          </div>
+          
+        </div>
         </div>
       </div>
       {returnSearchResultContent()}

@@ -28,6 +28,7 @@ import { styled } from "@mui/material/styles";
 import { useDispatch } from "react-redux";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import SearchIcon from "@mui/icons-material/Search";
+import { OutlinedInput } from "@mui/material";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -333,7 +334,7 @@ export function SearchFlightsTest2({ setSearchResult }) {
       setSelectedChild(selectedChild === count ? null : count);
     } else if (type === "infant") {
       // Ensure infants do not exceed the number of adults
-     
+
       if (count <= selectedAdult) {
         setSelectedInfant(selectedInfant === count ? null : count);
       }
@@ -573,7 +574,169 @@ export function SearchFlightsTest2({ setSearchResult }) {
                     </div>
                   </div>
                   <div className="Search-Selection-Container">
-                    <div className="Origin-Selection">
+                    <StyledFormControl fullWidth>
+                      <Select
+                        id="origin-select"
+                        value={origin || ""}
+                        onChange={(event) =>
+                          handleOriginChange(event.target.value)
+                        }
+                        name="Origin"
+                        displayEmpty
+                        renderValue={(selected) => {
+                          if (!selected) {
+                            return (
+                              <PlaceholderTypography>
+                                Origin
+                              </PlaceholderTypography>
+                            );
+                          }
+                          return selected;
+                        }}
+                        input={
+                          <OutlinedInput
+                            sx={{
+                              "& fieldset": { border: "none" },
+                              "&:hover fieldset": {
+                                border: "1px solid",
+                              },
+                              "&.Mui-focused fieldset": {
+                                border: "1px solid",
+                              },
+                            }}
+                          />
+                        }
+                        style={{
+                          variant: "standard",
+                          color: "#000",
+                          fontSize: "15px",
+                          width: "200px",
+                          height: "50px",
+                          cursor: "pointer",
+                        }}
+                        IconComponent={(props) => (
+                          <FlightTakeoffIcon
+                            {...props}
+                            style={{
+                              color: "#ff5722",
+                              marginRight: "4px",
+                              transform: "none",
+                            }}
+                          />
+                        )}
+                        MenuProps={{
+                          PaperProps: {
+                            style: {
+                              marginTop: "8px",
+                              maxHeight: "200px",
+                              overflow: "hidden",
+                            },
+                          },
+                          MenuListProps: {
+                            style: {
+                              padding: 0,
+                              maxHeight: "200px",
+                              overflowY: "auto",
+                              scrollbarWidth: "none",
+                              msOverflowStyle: "none",
+                            },
+                            "&::-webkit-scrollbar": {
+                              display: "none",
+                            },
+                          },
+                        }}
+                      >
+                        {originList?.map((city) => (
+                          <MenuItem key={city} value={city}>
+                            {city}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </StyledFormControl>
+                    <StyledFormControl fullWidth>
+                      <Select
+                        id="destination-select"
+                        value={destination || ""}
+                        onChange={(event) =>
+                          handleDestinationChange(event.target.value)
+                        }
+                        name="Destination"
+                        displayEmpty
+                        disabled={!origin} // disable until origin selected
+                        renderValue={(selected) => {
+                          if (!selected) {
+                            return (
+                              <PlaceholderTypography>
+                                Destination
+                              </PlaceholderTypography>
+                            );
+                          }
+                          return selected;
+                        }}
+                        input={
+                          <OutlinedInput
+                            sx={{
+                              "& fieldset": { border: "none" },
+                              "&:hover fieldset": {
+                                border: "1px solid",
+                              },
+                              "&.Mui-focused fieldset": {
+                                border: "1px solid",
+                              },
+                            }}
+                          />
+                        }
+                        style={{
+                          color: "#000",
+                          fontSize: "15px",
+                          width: "200px",
+                          height: "50px",
+                          cursor: !origin ? "not-allowed" : "pointer",
+                        }}
+                        IconComponent={(props) => (
+                          <FlightLandIcon
+                            {...props}
+                            style={{
+                              color: "#ff5722",
+                              marginRight: "4px",
+                              transform: "none",
+                            }}
+                          />
+                        )}
+                        MenuProps={{
+                          PaperProps: {
+                            style: {
+                              border: "1px solid #E5E2DA",
+                              boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
+                              marginTop: "8px",
+                              borderRadius: "6px",
+                              maxHeight: "200px",
+                              overflow: "hidden",
+                            },
+                          },
+                          MenuListProps: {
+                            style: {
+                              padding: 0,
+                              maxHeight: "200px",
+                              overflowY: "auto",
+                              scrollbarWidth: "none",
+                              msOverflowStyle: "none",
+                            },
+                            "&::-webkit-scrollbar": {
+                              display: "none",
+                            },
+                          },
+                        }}
+                      >
+                        {destinationOptions?.map((city) => (
+                          <MenuItem key={city} value={city}>
+                            {city}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </StyledFormControl>
+
+                    {/* <div className="Origin-Selection">
                       <DropDown
                         name="abcd"
                         className="Origin-Selection-dropdown"
@@ -581,8 +744,9 @@ export function SearchFlightsTest2({ setSearchResult }) {
                         placeholder="Origin"
                         value={origin}
                         onChange={handleOriginChange}
-                        optionLabelKey={null}
+                        optionLabelKey={null} 
                         optionValueKey={null}
+                        
                       />
                       <i className="icon-plane">
                         <FlightTakeoffIcon />
@@ -604,7 +768,7 @@ export function SearchFlightsTest2({ setSearchResult }) {
                       <i className="icon-plane">
                         <FlightLandIcon />
                       </i>
-                    </div>
+                    </div> */}
                     <div className="date-selection">
                       <DatePicker
                         selected={departureDate}
@@ -617,7 +781,6 @@ export function SearchFlightsTest2({ setSearchResult }) {
                             setReturnDate(null);
                             setDateLabel2("Select Return Date");
                           }
-
                         }}
                         // filterDate={filterSpecificDates} // Apply filter here
                         customInput={
@@ -631,9 +794,11 @@ export function SearchFlightsTest2({ setSearchResult }) {
                             </i>
                           </button>
                         }
-                        minDate={new Date()}// Prevent past dates
+                        minDate={new Date()} // Prevent past dates
                         dayClassName={(date) =>
-                          date < new Date().setHours(0, 0, 0, 0) ? "disabled-date" : ""
+                          date < new Date().setHours(0, 0, 0, 0)
+                            ? "disabled-date"
+                            : ""
                         }
                       />
 
@@ -646,11 +811,12 @@ export function SearchFlightsTest2({ setSearchResult }) {
                             setDateLabel2(formatDate(date));
                           }}
                           minDate={departureDate || new Date()} // Ensures returnDate can't be before departure
-                          // filterDate={filterSpecificDates} // Apply filter here    
+                          // filterDate={filterSpecificDates} // Apply filter here
                           dayClassName={(date) =>
-                            date < (departureDate || new Date()).setHours(0, 0, 0, 0)
-                             ? "disabled-date"
-                             : ""
+                            date <
+                            (departureDate || new Date()).setHours(0, 0, 0, 0)
+                              ? "disabled-date"
+                              : ""
                           }
                           customInput={
                             <button
@@ -678,8 +844,8 @@ export function SearchFlightsTest2({ setSearchResult }) {
                         />
                       </div>
                     </div>
-                  
-{/* 
+
+                    {/* 
                     <div className="Passenger-Selection">
                       <div className="Pax">
                         {totalTravelers > 0 ? (
@@ -768,76 +934,97 @@ export function SearchFlightsTest2({ setSearchResult }) {
                       </div>
                     </div> */}
                     <div className="Passenger-Selection">
-  <div className="Pax">
-    {totalTravelers > 0 ? (
-      <span
-        className="total-passenger"
-        onClick={() => setShowPassengerSelection(!showPassengerSelection)}
-      >
-        {`${totalTravelers} Traveler${totalTravelers > 1 ? "s" : ""}`}
-      </span>
-    ) : (
-      <button
-        className="open-passenger-selection"
-        onClick={() => setShowPassengerSelection(!showPassengerSelection)}
-      >
-        Select Passengers
-      </button>
-    )}
-    {showPassengerSelection && (
-      <div className="passenger-selection-container">
-        <div className="passenger-type">
-          <label>ADULTS (16y+)</label>
-          <div className="passenger-buttons">
-            {Array.from({ length: 9 }, (_, i) => (
-              <button
-                key={i}
-                className={selectedAdult === i + 1 ? "selected" : ""}
-                onClick={() => handleSelection("adult", i + 1)}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </div>
-        </div>
+                      <div className="Pax">
+                        {totalTravelers > 0 ? (
+                          <span
+                            className="total-passenger"
+                            onClick={() =>
+                              setShowPassengerSelection(!showPassengerSelection)
+                            }
+                          >
+                            {`${totalTravelers} Traveler${
+                              totalTravelers > 1 ? "s" : ""
+                            }`}
+                          </span>
+                        ) : (
+                          <button
+                            className="open-passenger-selection"
+                            onClick={() =>
+                              setShowPassengerSelection(!showPassengerSelection)
+                            }
+                          >
+                            Select Passengers
+                          </button>
+                        )}
+                        {showPassengerSelection && (
+                          <div className="passenger-selection-container">
+                            <div className="passenger-type">
+                              <label>ADULTS (16y+)</label>
+                              <div className="passenger-buttons">
+                                {Array.from({ length: 9 }, (_, i) => (
+                                  <button
+                                    key={i}
+                                    className={
+                                      selectedAdult === i + 1 ? "selected" : ""
+                                    }
+                                    onClick={() =>
+                                      handleSelection("adult", i + 1)
+                                    }
+                                  >
+                                    {i + 1}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
 
-        <div className="passenger-type">
-          <label>CHILDREN (2Y - 12Y)</label>
-          <div className="passenger-buttons">
-            {Array.from({ length: 9 }, (_, i) => (
-              <button
-                key={i}
-                className={selectedChild === i + 1 ? "selected" : ""}
-                onClick={() => handleSelection("child", i + 1)}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </div>
-        </div>
+                            <div className="passenger-type">
+                              <label>CHILDREN (2Y - 12Y)</label>
+                              <div className="passenger-buttons">
+                                {Array.from({ length: 9 }, (_, i) => (
+                                  <button
+                                    key={i}
+                                    className={
+                                      selectedChild === i + 1 ? "selected" : ""
+                                    }
+                                    onClick={() =>
+                                      handleSelection("child", i + 1)
+                                    }
+                                  >
+                                    {i + 1}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
 
-        <div className="passenger-type">
-          <label>INFANTS (below 2y)</label>
-          <div className="passenger-buttons">
-            {Array.from({ length: 9 }, (_, i) => (
-              <button
-                key={i}
-                className={selectedInfant === i + 1 ? "selected" : ""}
-                onClick={() => handleSelection("infant", i + 1)}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </div>
-        </div>
+                            <div className="passenger-type">
+                              <label>INFANTS (below 2y)</label>
+                              <div className="passenger-buttons">
+                                {Array.from({ length: 9 }, (_, i) => (
+                                  <button
+                                    key={i}
+                                    className={
+                                      selectedInfant === i + 1 ? "selected" : ""
+                                    }
+                                    onClick={() =>
+                                      handleSelection("infant", i + 1)
+                                    }
+                                  >
+                                    {i + 1}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
 
-        <button className="apply-button" onClick={handleApply}>
-          Apply
-        </button>
-      </div>
-    )}
-  </div>
-</div>
+                            <button
+                              className="apply-button"
+                              onClick={handleApply}
+                            >
+                              Apply
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
                     {/* <div className="Search-Button">
                 <button
                   className="Search-button"

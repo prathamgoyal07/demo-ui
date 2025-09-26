@@ -87,6 +87,7 @@ const HeaderLanding = ({ fetchUserDetails, setFetchUserDetails }) => {
             <img className="logo" src={logo} alt="logo" />
           </Link>
         </div>
+        
         <nav className="navbar">
           <ul>
             <li className="list">
@@ -137,7 +138,7 @@ const HeaderLanding = ({ fetchUserDetails, setFetchUserDetails }) => {
           <div className="nav-username">
             {loggedInUserDetails?.emailId && (
               <>
-                <span>Welcome : {' '}</span>
+                <span>Welcome {' '}</span>
                 <span1>{loggedInUserDetails?.name ?? loggedInUserDetails?.emailId}</span1>
               </>
             )}
